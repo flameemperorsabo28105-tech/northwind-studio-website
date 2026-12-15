@@ -28,3 +28,9 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Project rules
+
+- GitHub Pages build is switched on by the `GITHUB_PAGES_BASE` env var (set in `.github/workflows/deploy.yml`): it sets Vite `base`, disables nitro and prerenders every page into `dist/client`. Why: Pages serves static files from a sub-path, while the Lovable preview is served from `/`.
+- Never hard-code paths starting with `/`: use `<Link>` for pages and `import.meta.env.BASE_URL` for files in `public/`. Why: the site must work under the Pages sub-path.
+- Keep `basepath: import.meta.env.BASE_URL` and `trailingSlash: "preserve"` in `src/router.tsx`. Why: Pages serves `/about/` for prerendered pages, and the prerender step fails on trailing-slash redirects.

@@ -9,6 +9,9 @@ export const getRouter = () => {
   const router = createRouter({
     routeTree,
     context: { queryClient },
+    // Matches Vite's `base`, so routes work when the site is served from a sub-path.
+    basepath: import.meta.env.BASE_URL,
+    trailingSlash: "preserve",
     scrollRestoration: true,
     // Lets Query own freshness; set caching defaults on the QueryClient, not the router.
     defaultPreloadStaleTime: 0,
