@@ -51,6 +51,7 @@ function About() {
             </div>
           </li>
         ))}
+        THIS_IS_AN_INTENTIONAL_TEST_ERROR
       </ul>
     </div>
   );
