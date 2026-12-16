@@ -24,10 +24,20 @@ export function SiteHeader() {
           >
             Home
           </Link>
-          <Link to="/about" className={linkClass} activeProps={{ className: activeClass }}>
+          <Link
+            to="/about"
+            className={linkClass}
+            activeProps={{ className: activeClass }}
+            activeOptions={{ exact: true }}
+          >
             About
           </Link>
-          <Link to="/contact" className={linkClass} activeProps={{ className: activeClass }}>
+          <Link
+            to="/contact"
+            className={linkClass}
+            activeProps={{ className: activeClass }}
+            activeOptions={{ exact: true }}
+          >
             Contact
           </Link>
         </nav>

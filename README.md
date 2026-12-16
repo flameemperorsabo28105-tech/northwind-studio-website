@@ -12,12 +12,12 @@ Open your project in the [Lovable editor](https://lovable.dev) and keep building
 
 ## Deploying to GitHub Pages
 
-Pushing to `main` runs `.github/workflows/deploy.yml`, which builds the site as static files (TanStack Start SPA mode) and publishes it to GitHub Pages. Two setup steps:
+Pushing to `main` runs `.github/workflows/deploy.yml`, which builds the site as static files (each page prerendered to its own HTML file) and publishes it to GitHub Pages. Two setup steps:
 
 1. In the repository, open **Settings → Pages** and set **Source** to **GitHub Actions**.
 2. Confirm the base path matches the repository name. The workflow sets `GITHUB_PAGES_BASE` to `/<repository-name>/` automatically; change that value in the workflow if the site is served from a different path (for example `/` for a `username.github.io` repository or a custom domain).
 
-To try the same build locally: `GITHUB_PAGES_BASE=/REPO-NAME/ bun run build`. The site is written to `dist/client`, with `_shell.html` as the page that starts the app; the workflow copies it to `404.html` and `index.html`.
+To try the same build locally: `GITHUB_PAGES_BASE=/REPO-NAME/ bun run build`, then `GITHUB_PAGES_BASE=/REPO-NAME/ bun scripts/build-404.mjs`. The site is written to `dist/client`: `index.html`, `about/index.html` and `contact/index.html`, plus `404.html` (the "Page not found" page) for unknown addresses.
 
 ## Development
 

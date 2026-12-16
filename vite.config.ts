@@ -23,8 +23,9 @@ export default defineConfig({
     // Redirect TanStack Start's bundled server entry to src/server.ts (our SSR error wrapper).
     // nitro/vite builds from this
     server: { entry: "server" },
-    // For GitHub Pages, build in SPA mode: the build writes a static _shell.html that boots
-    // the app in the browser for any address.
-    ...(pagesBase ? { spa: { enabled: true } } : {}),
+    // For GitHub Pages, save every page as its own complete HTML file at build time, so the
+    // browser takes over exactly the HTML it was sent (an empty SPA shell caused React
+    // hydration error #418). scripts/build-404.mjs adds the 404.html for unknown addresses.
+    ...(pagesBase ? { prerender: { enabled: true, crawlLinks: true } } : {}),
   },
 });

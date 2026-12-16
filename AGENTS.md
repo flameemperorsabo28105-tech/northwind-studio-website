@@ -31,6 +31,6 @@ use the editor.
 
 ## Project rules
 
-- GitHub Pages build is switched on by the `GITHUB_PAGES_BASE` env var (set in `.github/workflows/deploy.yml`): it sets Vite `base`, disables nitro and enables TanStack Start SPA mode, writing `_shell.html` into `dist/client`; the workflow copies it to `404.html` and `index.html`. Why: Pages serves static files from a sub-path, while the Lovable preview is served from `/`.
+- GitHub Pages build is switched on by the `GITHUB_PAGES_BASE` env var (set in `.github/workflows/deploy.yml`): it sets Vite `base`, disables nitro and prerenders every page to its own HTML file in `dist/client`; `scripts/build-404.mjs` then renders the not-found page to `404.html`. Do not use SPA mode (`_shell.html`). Why: Pages serves static files from a sub-path, and hydrating an empty shell caused React error #418.
 - Never hard-code paths starting with `/`: use `<Link>` for pages and `import.meta.env.BASE_URL` for files in `public/`. Why: the site must work under the Pages sub-path.
 - Keep `basepath: import.meta.env.BASE_URL` in `src/router.tsx`. Why: routes must resolve under the Pages sub-path.

@@ -9,10 +9,18 @@ export function SiteFooter() {
           <Link to="/" className="transition-colors hover:text-foreground">
             Home
           </Link>
-          <Link to="/about" className="transition-colors hover:text-foreground">
+          <Link
+            to="/about"
+            className="transition-colors hover:text-foreground"
+            activeOptions={{ exact: true }}
+          >
             About
           </Link>
-          <Link to="/contact" className="transition-colors hover:text-foreground">
+          <Link
+            to="/contact"
+            className="transition-colors hover:text-foreground"
+            activeOptions={{ exact: true }}
+          >
             Contact
           </Link>
         </nav>
