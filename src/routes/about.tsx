@@ -51,7 +51,8 @@ function About() {
             </div>
           </li>
         ))}
-        THIS_IS_AN_INTENTIONAL_TEST_ERROR
+        const broken = ;
+        
       </ul>
     </div>
   );
