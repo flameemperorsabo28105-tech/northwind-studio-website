@@ -31,6 +31,6 @@ use the editor.
 
 ## Project rules
 
-- GitHub Pages build is switched on by the `GITHUB_PAGES_BASE` env var (set in `.github/workflows/deploy.yml`): it sets Vite `base`, disables nitro and prerenders every page into `dist/client`. Why: Pages serves static files from a sub-path, while the Lovable preview is served from `/`.
+- GitHub Pages build is switched on by the `GITHUB_PAGES_BASE` env var (set in `.github/workflows/deploy.yml`): it sets Vite `base`, disables nitro and enables TanStack Start SPA mode, writing `_shell.html` into `dist/client`; the workflow copies it to `404.html` and `index.html`. Why: Pages serves static files from a sub-path, while the Lovable preview is served from `/`.
 - Never hard-code paths starting with `/`: use `<Link>` for pages and `import.meta.env.BASE_URL` for files in `public/`. Why: the site must work under the Pages sub-path.
-- Keep `basepath: import.meta.env.BASE_URL` and `trailingSlash: "preserve"` in `src/router.tsx`. Why: Pages serves `/about/` for prerendered pages, and the prerender step fails on trailing-slash redirects.
+- Keep `basepath: import.meta.env.BASE_URL` in `src/router.tsx`. Why: routes must resolve under the Pages sub-path.
